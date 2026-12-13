@@ -1,4 +1,4 @@
-name: Meine erste Pipeline
+name: Meine DevSecOps Pipeline
 
 on:
   push:
@@ -6,8 +6,15 @@ on:
   workflow_dispatch:
 
 jobs:
-  hallo-welt:
+  secret-scan:
     runs-on: ubuntu-latest
     steps:
-      - name: Begrüßung ausgeben
-        run: echo "Hallo Welt! Meine erste CI/CD-Pipeline läuft."
+      - name: Code herunterladen
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Nach Passwörtern und Schlüsseln suchen (Gitleaks)
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
