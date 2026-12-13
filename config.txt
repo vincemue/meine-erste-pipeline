@@ -1,2 +1,0 @@
-# Harmloser Dummy-Key nur zum Testen von Gitleaks
-aws_access_key_id = "AKIA1234567890TEST99"
