@@ -3,6 +3,8 @@ name: Meine DevSecOps Pipeline
 on:
   push:
     branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
   workflow_dispatch:
 
 jobs:
@@ -46,8 +48,9 @@ jobs:
           ignore-unfixed: true
           severity: 'CRITICAL,HIGH'
 
-  deploy:
+    deploy:
     needs: [secret-scan, sast-scan, container-scan]
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
